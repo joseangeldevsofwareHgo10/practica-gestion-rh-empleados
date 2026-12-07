@@ -515,3 +515,25 @@ docker compose down -v
 docker exec -it mysql_gestion_rh mysql -u rh_admin -p
 ```
 ------------------------------------------------------------------------
+
+## Capturas de funcionamiento
+
+### Contenedores Docker
+
+![Contenedores Docker](docs/images/ejecucion-contenedores.png)
+
+### Documentación Swagger
+
+![Swagger API](docs/images/openapi-docs-empleado.png)
+
+### Autenticación JWT
+
+![Autenticación JWT](docs/images/auth-token.png)
+
+### Consulta de empleados
+
+![Listado de empleados](docs/images/listado-empleados.png)
+
+### Creación de empleados
+
+![Validacion de empleados](docs/images/validacion-empleado-existe.png)

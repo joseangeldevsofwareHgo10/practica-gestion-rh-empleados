@@ -1,0 +1,218 @@
+{
+  "info": {
+    "_postman_id": "250f4627-0f28-4379-b47b-0f1731619289",
+    "name": "api-prueba-empleados",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60734722",
+    "_collection_link": "https://go.postman.co/collection/60734722-250f4627-0f28-4379-b47b-0f1731619289?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "agregar empleado",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_07gg}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[{\n    \"firstName\": \"Juan\",\n    \"middleName\": \"Carlos\",\n    \"lastName\": \"Hernandez\",\n    \"secondLastName\": \"Lopez\",\n    \"age\": 18,\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1998-05-15\",\n    \"position\": \"Software Developer\"\n}]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/employees",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listar empleados",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_07gg}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/employees",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "buscar por id",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02kh}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/employees/2",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "buscar por nombre",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0os4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/employees/search?name=j",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "j"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "actualizar empleado",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"firstName\": \"Juan\",\n    \"middleName\": \"Carlos\",\n    \"lastName\": \"Hernandez\",\n    \"secondLastName\": \"Lopez\",\n    \"age\": 17,\n    \"active\":true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/employees/2",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseurl}}/employees/10",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "employees",
+            "10"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "auth-token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\":\"xxxxxxxx\",\n    \"password\":\"xxxxxxxxxxx\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseurl}}/auth/login",
+          "host": [
+            "{{baseurl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseurl",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_07gg",
+      "secret": true
+    }
+  ]
+}

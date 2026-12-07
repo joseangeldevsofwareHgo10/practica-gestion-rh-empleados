@@ -1,0 +1,10 @@
+.env
+.env.local
+*.log
+/target/
+**/target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+./.dev-keys/
